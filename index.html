@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -231,6 +231,7 @@
       50% { background-position: 100% 50%; }
     }
 
+    /* Fixed Logo Display (Not Editable by Visitors) */
     .logo-slot {
       position: relative;
       z-index: 2;
@@ -238,7 +239,7 @@
       height: 116px;
       border-radius: 28px;
       background: rgba(255, 255, 255, 0.72);
-      border: 1.5px dashed rgba(37, 99, 235, 0.35);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       box-shadow:
@@ -248,11 +249,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      touch-action: manipulation;
       overflow: hidden;
       animation: logoFloat 5s ease-in-out infinite;
-      transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth), border-color 0.3s ease;
+      transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
     }
 
     @keyframes logoFloat {
@@ -264,27 +263,9 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: none;
-    }
-
-    .logo-slot.has-logo {
-      border-style: solid;
-      border-color: rgba(255, 255, 255, 0.95);
-    }
-
-    .logo-slot.has-logo img {
       display: block;
-    }
-
-    .logo-slot.has-logo .logo-icon {
-      display: none;
-    }
-
-    .logo-icon {
-      width: 30px;
-      height: 30px;
-      stroke: var(--blue-accent);
-      opacity: 0.7;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
     .hero-buttons {
@@ -484,7 +465,6 @@
       .logo-slot:hover {
         animation-play-state: paused;
         transform: translateY(-6px) scale(1.06);
-        border-color: var(--blue-accent);
         box-shadow:
           0 24px 48px rgba(37, 99, 235, 0.22),
           0 0 38px rgba(255, 255, 255, 1);
@@ -774,18 +754,13 @@
   <div class="bg-orb orb-2"></div>
   <div class="bg-orb orb-3"></div>
 
-  <input type="file" id="logoInput" accept="image/*" hidden />
-
   <main class="container">
-    <!-- Centered Logo + 2 Buttons -->
+    <!-- Centered Fixed Logo + 2 Buttons -->
     <section class="hero reveal">
       <div class="hero-bg-text" aria-hidden="true">Fluent in <span class="serif-accent">keyframes</span></div>
 
-      <div class="logo-slot" id="logoSlot" aria-label="Upload logo">
-        <img id="logoPreview" src="" alt="Logo" />
-        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 5v14M5 12h14" />
-        </svg>
+      <div class="logo-slot">
+        <img src="logo.png" alt="Logo" />
       </div>
 
       <div class="hero-buttons">
@@ -850,18 +825,16 @@
   </div>
 
   <script>
-    // Put your .mp4 files inside a "videos" folder next to index.html
-    // Example: "videos/video1.mp4" (leave "" to show the clean play placeholder)
     const LOCAL_VIDEOS = {
       motion: [
-        "videos/motion1.mp4",
-        "videos/motion2.mp4",
-        "videos/motion3.mp4"
+        "video/motion1.mp4",
+        "video/motion2.mp4",
+        "video/motion3.mp4"
       ],
       gaming: [
-        "videos/gaming1.mp4",
-        "videos/gaming2.mp4",
-        "videos/gaming3.mp4"
+        "video/gaming1.mp4",
+        "video/gaming2.mp4",
+        "video/gaming3.mp4"
       ]
     };
 
@@ -904,34 +877,6 @@
     }, { threshold: 0.1 });
 
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-    // Logo Upload & Save
-    const logoSlot = document.getElementById('logoSlot');
-    const logoInput = document.getElementById('logoInput');
-    const logoPreview = document.getElementById('logoPreview');
-
-    const savedLogo = localStorage.getItem('portfolio_custom_logo');
-    if (savedLogo) {
-      logoPreview.src = savedLogo;
-      logoSlot.classList.add('has-logo');
-    }
-
-    logoSlot.addEventListener('click', () => logoInput.click());
-    logoInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        logoPreview.src = event.target.result;
-        logoSlot.classList.add('has-logo');
-        try {
-          localStorage.setItem('portfolio_custom_logo', event.target.result);
-        } catch (err) {
-          console.warn('Logo too large for localStorage.');
-        }
-      };
-      reader.readAsDataURL(file);
-    });
 
     // Modals (with background scroll lock on mobile)
     function openModal(id) {
