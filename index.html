@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f8faff" />
+  <title>Portfolio</title>
+  <link rel="preload" as="image" href="logo-head.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8faff;
+      --surface: #ffffff;
+      --line: #dce7f7;
+      --line-hover: #a8c6f5;
+      --text: #0f172a;
+      --muted: #55657d;
+      --accent: #2563eb;
+      --accent-strong: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eaf2ff;
+      --radius: 16px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+    }
+
+    /* Clean Fixed 3px Top Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #60a5fa, #2563eb, #1d4ed8);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    /* Subtle Studio Background Layer (Clean Porcelain + Soft Radial Glows + Dot Grid) */
+    .site-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(rgba(37, 99, 235, 0.085) 1px, transparent 1px),
+        radial-gradient(ellipse 65% 48% at 15% 12%, rgba(191, 219, 254, 0.42) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 45% at 88% 85%, rgba(219, 234, 254, 0.5) 0%, transparent 68%);
+      background-size: 24px 24px, 100% 100%, 100% 100%;
+    }
+
+    /* ============================================================
+       Page 1: Cohesive 4-Slide Horizontal Wipe + Single 3D Head
+       ============================================================ */
+    .showcase-hero {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      min-height: 520px;
+      overflow: hidden;
+      background: var(--bg);
+      isolation: isolate;
+      contain: layout style paint;
+      border-bottom: 1.5px solid var(--line);
+      touch-action: pan-y;
+    }
+
+    .slide-panel {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: var(--slide-bg);
+      background-image: radial-gradient(var(--slide-dot) 1px, transparent 1px);
+      background-size: 24px 24px;
+      transform: translate3d(100%, 0, 0);
+      will-change: transform;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .slide-panel.is-active {
+      transform: translate3d(0, 0, 0);
+      z-index: 3;
+      pointer-events: auto;
+    }
+
+    .slide-panel.is-leaving {
+      transform: translate3d(0, 0, 0);
+      z-index: 2;
+    }
+
+    .slide-panel.is-entering {
+      z-index: 4;
+      animation: panelWipeIn 0.72s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+    }
+
+    @keyframes panelWipeIn {
+      from { transform: translate3d(100%, 0, 0); }
+      to   { transform: translate3d(0, 0, 0); }
+    }
+
+    /* Soft atmospheric studio radial light behind centerpiece */
+    .slide-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 58% 54% at 50% 48%,
+        var(--slide-glow) 0%,
+        transparent 72%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .slide-inner {
+      position: relative;
+      z-index: 1;
+      width: min(1240px, 92%);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-composition {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate3d(0, -3vh, 0);
+    }
+
+    /* Giant bold uppercase background word */
+    .slide-word {
+      position: relative;
+      z-index: 2;
+      font-family: 'Archivo Black', 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: clamp(3.4rem, 16vw, 14rem);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--slide-word);
+      white-space: nowrap;
+      user-select: none;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    /* Clean thin index numeral (01–04) */
+    .slide-index {
+      position: absolute;
+      top: clamp(-36px, -4.4vw, -64px);
+      left: clamp(2px, 1.8vw, 24px);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: clamp(2rem, 4.2vw, 3.8rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--slide-ink);
+      opacity: 0.9;
+      z-index: 4;
+      user-select: none;
+    }
+
+    /* Clean detail + punchline block */
+    .slide-details {
+      position: absolute;
+      left: clamp(4px, 2vw, 28px);
+      bottom: clamp(-114px, -11vw, -82px);
+      max-width: min(310px, 80vw);
+      z-index: 5;
+      color: var(--slide-ink);
+    }
+
+    .slide-dash {
+      width: 32px;
+      height: 2px;
+      background: var(--slide-accent);
+      margin-bottom: 12px;
+      border-radius: 2px;
+    }
+
+    .slide-role {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slide-accent);
+      margin-bottom: 5px;
+    }
+
+    .slide-punch {
+      font-size: clamp(0.95rem, 1.25vw, 1.12rem);
+      font-weight: 500;
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--slide-ink-muted);
+    }
+
+    /* Single Persistent 3D Extruded Rotating Logo Head */
+    .head-3d-stage {
+      position: absolute;
+      left: 50%;
+      top: calc(50% - 3vh);
+      transform: translate3d(-50%, -50%, 0);
+      width: clamp(210px, 30vw, 380px);
+      height: clamp(224px, 32vw, 405px);
+      perspective: 1100px;
+      z-index: 6;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .head-3d-bob {
+      width: 100%;
+      height: 100%;
+      -webkit-transform-style: preserve-3d;
+      transform-style: preserve-3d;
+      animation: headBob 3.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes headBob {
+      0%   { transform: translate3d(0, 4px, 0); }
+      100% { transform: translate3d(0, -10px, 0); }
+    }
+
+    .head-3d-rig {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      -webkit-transform-style: preserve-3d;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transform: rotateY(0deg) rotateX(2deg);
+      transition: transform 1.2s cubic-bezier(0.28, 0.04, 0.22, 1);
+    }
+
+    /* Pause hero idle animations automatically when scrolled off screen */
+    .is-offscreen .head-3d-bob,
+    .is-offscreen .head-floor-shadow,
+    .is-offscreen .walker,
+    .is-offscreen .walker-sprite,
+    .is-offscreen .walker-shadow,
+    .is-offscreen .btn-cta-primary::before,
+    .is-offscreen.buttons-page::before {
+      animation-play-state: paused !important;
+    }
+
+    .head-slice {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+
+    .head-slice-front {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .head-floor-shadow {
+      position: absolute;
+      left: 50%;
+      bottom: -8%;
+      width: 54%;
+      height: 10%;
+      border-radius: 50%;
+      transform: translate3d(-50%, 0, 0);
+      background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.26) 0%, rgba(15, 23, 42, 0.08) 50%, transparent 74%);
+      z-index: 1;
+      pointer-events: none;
+      animation: shadowPulse 3.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes shadowPulse {
+      0%   { transform: translate3d(-50%, 0, 0) scale(1); opacity: 0.78; }
+      100% { transform: translate3d(-50%, 0, 0) scale(0.82); opacity: 0.44; }
+    }
+
+    /* Clean minimal 4-dash rotation progress bar (no heavy backdrop-filter readback) */
+    .slide-dots {
+      position: absolute;
+      left: 50%;
+      bottom: max(28px, calc(16px + env(safe-area-inset-bottom)));
+      transform: translate3d(-50%, 0, 0);
+      z-index: 8;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.28);
+    }
+
+    .slide-dot {
+      width: 30px;
+      height: 4px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+      background: rgba(255, 255, 255, 0.36);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slide-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+
+    .slide-dot.is-active::after {
+      animation: dotFill 3.6s linear forwards;
+    }
+
+    @keyframes dotFill {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+
+    /* Smooth Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      transition:
+        opacity 0.65s var(--ease-smooth),
+        transform 0.65s var(--ease-smooth);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* ============================================================
+       Page 2: Clean Pro Videos Showcase (ONLY 6 Big Videos: 3 + 3)
+       ============================================================ */
+    .container {
+      width: min(1320px, 94%);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .videos-page {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+      padding: 72px 0;
+      contain: layout style;
+    }
+
+    .video-section {
+      padding: 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    /* Uniform hairline-framed studio video cards (emzyedits-grade restraint) */
+    .video-card {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--line);
+      box-shadow: 0 6px 24px rgba(37, 99, 235, 0.06);
+      transform: translate3d(0, 0, 0);
+      transition:
+        transform 0.32s var(--ease-smooth),
+        box-shadow 0.32s var(--ease-smooth),
+        border-color 0.25s ease;
+    }
+
+    .video-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #0f172a;
+    }
+
+    .video-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #f3f7ff 0%, #e4eeff 100%);
+    }
+
+    .play-badge {
+      position: relative;
+      width: 54px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s var(--ease-smooth), background 0.25s ease;
+    }
+
+    .play-badge svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--accent);
+      margin-left: 2px;
+      transition: fill 0.25s ease;
+    }
+
+    .grid-3 .video-card:nth-child(1) { transition-delay: 0.04s; }
+    .grid-3 .video-card:nth-child(2) { transition-delay: 0.1s; }
+    .grid-3 .video-card:nth-child(3) { transition-delay: 0.16s; }
+
+    /* ============================================================
+       Page 3: Clean Pro CTA Buttons + Alive Mascot Floor
+       ============================================================ */
+    .buttons-page {
+      position: relative;
+      min-height: 82vh;
+      min-height: 82svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 20px clamp(150px, 18vw, 195px);
+      overflow: hidden;
+      contain: layout style paint;
+      border-top: 1.5px solid var(--line);
+      background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%);
+    }
+
+    /* Soft breathing royal-blue glow behind CTAs */
+    .buttons-page::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      width: min(680px, 90vw);
+      height: 320px;
+      transform: translate3d(-50%, -50%, 0);
+      background: radial-gradient(ellipse at center, rgba(191, 219, 254, 0.62) 0%, rgba(219, 234, 254, 0.2) 45%, transparent 72%);
+      pointer-events: none;
+      animation: ctaGlow 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes ctaGlow {
+      0%   { opacity: 0.68; transform: translate3d(-50%, -50%, 0) scale(0.94); }
+      100% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1.06); }
+    }
+
+    /* Subtle Minimal Scroll Cue at bottom of Videos page */
+    .subtle-scroll-cue {
+      align-self: center;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-top: 28px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: color 0.2s ease, transform 0.2s var(--ease-smooth);
+    }
+
+    .subtle-scroll-cue svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--accent);
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      animation: cueBob 2s ease-in-out infinite;
+    }
+
+    @keyframes cueBob {
+      0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.72; }
+      50%      { transform: translate3d(0, 5px, 0); opacity: 1; }
+    }
+
+    .subtle-scroll-cue:hover {
+      color: var(--accent-strong);
+    }
+
+    .connect-inner {
+      position: relative;
+      z-index: 5;
+      width: min(760px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+    }
+
+    /* Clean Trust Pill matching emzyedits.com polish */
+    .about-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--line);
+      color: var(--accent-strong);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .about-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    .about-title {
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .about-title em {
+      font-style: italic;
+      background: linear-gradient(180deg, #60a5fa 0%, #2563eb 52%, #1d4ed8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      padding-right: 0.06em;
+    }
+
+    .about-copy {
+      max-width: 560px;
+      font-size: clamp(0.96rem, 1.35vw, 1.06rem);
+      font-weight: 500;
+      line-height: 1.62;
+      color: var(--muted);
+    }
+
+    .about-copy strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* 3 Compact Credibility Stats */
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: 100%;
+      max-width: 620px;
+      margin: 4px 0 8px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.05);
+      transition: transform 0.22s var(--ease-smooth), border-color 0.22s ease;
+    }
+
+    .stat-value {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .action-buttons {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    /* Glossy Pro Pill Buttons (Matching emzyedits.com Craft in Royal Blue) */
+    .btn-cta {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 14px 30px 14px 32px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      touch-action: manipulation;
+      overflow: hidden;
+      border: 1.5px solid transparent;
+      transition:
+        transform 0.22s var(--ease-smooth),
+        box-shadow 0.22s var(--ease-smooth),
+        border-color 0.22s ease,
+        background 0.22s ease;
+    }
+
+    .btn-cta svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.22s var(--ease-smooth);
+    }
+
+    .btn-cta-primary {
+      color: #ffffff;
+      background: linear-gradient(180deg, #4b83f8 0%, #2563eb 48%, #1d4ed8 100%);
+      box-shadow:
+        0 10px 26px rgba(37, 99, 235, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    /* Upper-half subtle glass sheen */
+    .btn-cta-primary::after {
+      content: '';
+      position: absolute;
+      top: 1px;
+      left: 10%;
+      right: 10%;
+      height: 46%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+
+    /* Periodic subtle diagonal shine sweep */
+    .btn-cta-primary::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: 0;
+      width: 40%;
+      height: 180%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+      transform: translate3d(-170%, 0, 0) skewX(-22deg);
+      animation: btnShine 4.2s ease-in-out infinite;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    @keyframes btnShine {
+      0%, 28% { transform: translate3d(-170%, 0, 0) skewX(-22deg); }
+      62%, 100% { transform: translate3d(360%, 0, 0) skewX(-22deg); }
+    }
+
+    .btn-cta-secondary {
+      color: var(--text);
+      background: #ffffff;
+      border-color: var(--line);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .btn-cta:active {
+      transform: translate3d(0, 1px, 0) scale(0.985);
+    }
+
+    .btn-cta span,
+    .btn-cta svg {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Subtle Walking Mascots along the clean white floor of Page 3 */
+    .walkers-stage {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      height: clamp(128px, 14vw, 168px);
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 3;
+    }
+
+    .walkers-floor {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 14px;
+      height: 1.5px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--line) 14%,
+        var(--line-hover) 50%,
+        var(--line) 86%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    .walker {
+      position: absolute;
+      bottom: 15px;
+      left: 0;
+      will-change: transform;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .walker-box {
+      width: clamp(62px, 6.8vw, 92px);
+      animation: patrolBox 14s linear infinite;
+    }
+
+    .walker-noob {
+      width: clamp(68px, 7.6vw, 104px);
+      animation: patrolNoob 11.5s linear infinite;
+      animation-delay: -5.2s;
+    }
+
+    @keyframes patrolBox {
+      0%   { transform: translate3d(-14vw, 0, 0) scaleX(1); }
+      47%  { transform: translate3d(104vw, 0, 0) scaleX(1); }
+      50%  { transform: translate3d(104vw, 0, 0) scaleX(-1); }
+      97%  { transform: translate3d(-14vw, 0, 0) scaleX(-1); }
+      100% { transform: translate3d(-14vw, 0, 0) scaleX(1); }
+    }
+
+    @keyframes patrolNoob {
+      0%   { transform: translate3d(106vw, 0, 0) scaleX(1); }
+      47%  { transform: translate3d(-15vw, 0, 0) scaleX(1); }
+      50%  { transform: translate3d(-15vw, 0, 0) scaleX(-1); }
+      97%  { transform: translate3d(106vw, 0, 0) scaleX(-1); }
+      100% { transform: translate3d(106vw, 0, 0) scaleX(1); }
+    }
+
+    .walker-sprite {
+      display: block;
+      width: 100%;
+      height: auto;
+      transform-origin: center bottom;
+      user-select: none;
+      -webkit-user-drag: none;
+      will-change: transform;
+    }
+
+    .walker-box .walker-sprite {
+      animation: boxHop 0.72s cubic-bezier(0.36, 0, 0.24, 1) infinite;
+    }
+
+    @keyframes boxHop {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1.06, 0.93) rotate(-2.5deg); }
+      38%      { transform: translate3d(0, -16px, 0) scale(0.95, 1.06) rotate(3.5deg); }
+      72%      { transform: translate3d(0, -2px, 0) scale(1.01, 0.99) rotate(-1deg); }
+    }
+
+    .walker-noob .walker-sprite {
+      animation: noobRun 0.58s cubic-bezier(0.36, 0, 0.24, 1) infinite;
+    }
+
+    @keyframes noobRun {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1.04, 0.95) rotate(-4deg); }
+      42%      { transform: translate3d(0, -20px, 0) scale(0.96, 1.05) rotate(5deg); }
+      75%      { transform: translate3d(0, -3px, 0) scale(1.02, 0.98) rotate(-1.5deg); }
+    }
+
+    .walker.is-boing .walker-sprite {
+      animation: happyBoing 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes happyBoing {
+      0%   { transform: translate3d(0, 0, 0) scale(1.1, 0.86) rotate(0deg); }
+      45%  { transform: translate3d(0, -48px, 0) scale(0.95, 1.06) rotate(360deg); }
+      100% { transform: translate3d(0, 0, 0) scale(1, 1) rotate(360deg); }
+    }
+
+    .walker-shadow {
+      position: absolute;
+      left: 16%;
+      right: 16%;
+      bottom: -3px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.2) 0%, transparent 72%);
+      pointer-events: none;
+      animation: walkerShadowBox 0.72s ease-in-out infinite;
+    }
+
+    .walker-noob .walker-shadow {
+      animation-name: walkerShadowNoob;
+      animation-duration: 0.58s;
+    }
+
+    @keyframes walkerShadowBox {
+      0%, 100% { transform: scaleX(1.08); opacity: 0.85; }
+      38%      { transform: scaleX(0.68); opacity: 0.35; }
+    }
+
+    @keyframes walkerShadowNoob {
+      0%, 100% { transform: scaleX(1.06); opacity: 0.82; }
+      42%      { transform: scaleX(0.65); opacity: 0.3; }
+    }
+
+    /* Hover states for pointer devices */
+    @media (hover: hover) and (pointer: fine) {
+      .video-card:hover {
+        transform: translate3d(0, -6px, 0);
+        box-shadow: 0 20px 44px rgba(37, 99, 235, 0.16);
+        border-color: var(--line-hover);
+      }
+
+      .video-card:hover .play-badge {
+        transform: scale(1.1);
+        background: var(--accent);
+      }
+
+      .stat-card:hover {
+        transform: translate3d(0, -3px, 0);
+        border-color: var(--line-hover);
+      }
+
+      .video-card:hover .play-badge svg {
+        fill: #ffffff;
+      }
+
+      .btn-cta-primary:hover {
+        transform: translate3d(0, -2px, 0);
+        box-shadow:
+          0 16px 32px rgba(37, 99, 235, 0.36),
+          inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      }
+
+      .btn-cta-secondary:hover {
+        transform: translate3d(0, -2px, 0);
+        border-color: var(--line-hover);
+        color: var(--accent-strong);
+        box-shadow: 0 12px 28px rgba(37, 99, 235, 0.12);
+      }
+
+      .btn-cta:hover svg {
+        transform: translate3d(4px, 0, 0);
+      }
+
+      .modal-close:hover {
+        transform: rotate(90deg);
+        background: var(--accent-soft);
+        color: var(--accent-strong);
+      }
+
+      .social-item:hover {
+        transform: translate3d(4px, 0, 0);
+        border-color: var(--line-hover);
+        background: #f4f8ff;
+      }
+    }
+
+    /* Remove reveal stagger delay once visible so hover feels instant */
+    .grid-3 .video-card.visible {
+      transition-delay: 0s !important;
+    }
+
+    /* Clean Studio Modals (no heavy blur over videos on mobile) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.44);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      padding-bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s var(--ease-smooth);
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      width: min(440px, 100%);
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      position: relative;
+      color: var(--text);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+      transform: translate3d(0, 14px, 0) scale(0.97);
+      transition: transform 0.28s var(--ease-smooth);
+    }
+
+    .modal-backdrop.open .modal {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: #f1f5fb;
+      border: 1px solid var(--line);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      touch-action: manipulation;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .modal h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      padding-right: 40px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #8b9bb4;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 98px;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .social-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .social-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 52px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      touch-action: manipulation;
+      transition: transform 0.2s var(--ease-smooth), border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .social-item span.handle {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.86rem;
+    }
+
+    /* Tablet */
+    @media (max-width: 960px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .slide-details {
+        bottom: -120px;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .container {
+        width: 92%;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .showcase-hero {
+        min-height: 500px;
+      }
+      .slide-composition {
+        transform: translate3d(0, -6vh, 0);
+      }
+      .slide-word {
+        font-size: clamp(3rem, 17vw, 5.2rem);
+      }
+      .slide-index {
+        top: -44px;
+        left: 2px;
+        font-size: 2rem;
+      }
+      .head-3d-stage {
+        top: calc(50% - 6vh);
+        width: min(66vw, 250px);
+        height: min(70vw, 266px);
+      }
+      .slide-details {
+        left: 50%;
+        bottom: -158px;
+        transform: translate3d(-50%, 0, 0);
+        text-align: center;
+        width: 92%;
+        max-width: 300px;
+      }
+      .slide-dash {
+        margin: 0 auto 10px;
+      }
+      .videos-page {
+        gap: 16px;
+        padding: 56px 0;
+      }
+      .buttons-page {
+        min-height: 76svh;
+        padding: 56px 18px 160px;
+      }
+      .about-stats {
+        grid-template-columns: 1fr;
+        max-width: 280px;
+        gap: 10px;
+      }
+      .stat-card {
+        padding: 12px 14px;
+      }
+      .action-buttons {
+        flex-direction: column;
+        width: 100%;
+        max-width: 280px;
+        gap: 12px;
+      }
+      .btn-cta {
+        width: 100%;
+      }
+      .video-card {
+        border-radius: 14px;
+      }
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 12px;
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+      }
+      .modal {
+        padding: 24px 20px;
+        border-radius: 20px;
+        transform: translate3d(0, 28px, 0);
+      }
+      .modal-backdrop.open .modal {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    /* Short landscape phones */
+    @media (max-height: 520px) and (orientation: landscape) {
+      .showcase-hero {
+        min-height: 400px;
+      }
+      .slide-composition {
+        transform: translate3d(0, -1vh, 0);
+      }
+      .slide-word {
+        font-size: clamp(2.8rem, 11vw, 6rem);
+      }
+      .head-3d-stage {
+        top: calc(50% - 1vh);
+        width: 190px;
+        height: 202px;
+      }
+      .slide-details {
+        bottom: -76px;
+      }
+      .slide-index {
+        top: -30px;
+        font-size: 1.7rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .head-3d-bob,
+      .head-floor-shadow,
+      .buttons-page::before,
+      .btn-cta-primary::before,
+      .subtle-scroll-cue svg,
+      .walker,
+      .walker-sprite,
+      .walker-shadow {
+        animation: none;
+      }
+      .walker-box { left: 16%; }
+      .walker-noob { left: 68%; }
+      .head-3d-rig {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="site-bg" aria-hidden="true"></div>
+
+  <!-- Page 1: 4 Cohesive Studio Slides + Single Rotating 3D Logo Head -->
+  <section class="showcase-hero" id="showcaseHero" aria-label="Intro Showcase">
+    <div id="slidesMount"></div>
+
+    <div class="head-3d-stage" aria-label="3D Logo Head">
+      <div class="head-3d-bob">
+        <div class="head-3d-rig" id="singleHeadRig"></div>
+      </div>
+      <div class="head-floor-shadow" aria-hidden="true"></div>
+    </div>
+
+    <div class="slide-dots" id="slideDots" aria-label="Slide progress"></div>
+  </section>
+
+  <!-- Page 2: Clean Videos Section ONLY (6 Big Videos: 3 + 3) -->
+  <main class="container videos-page" id="videos">
+    <section class="video-section">
+      <div class="grid-3" id="motion-grid"></div>
+    </section>
+
+    <section class="video-section">
+      <div class="grid-3" id="gaming-grid"></div>
+    </section>
+
+    <a class="subtle-scroll-cue" href="#connect" aria-label="Scroll to About and Contact">
+      <span>About &amp; Contact</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+    </a>
+  </main>
+
+  <!-- Page 3: About Me + Clean Pro CTA Buttons + Alive Mascot Floor -->
+  <section class="buttons-page" id="connect" aria-label="About and Connect">
+    <div class="connect-inner reveal">
+      <div class="about-pill">
+        <span class="about-pill-dot" aria-hidden="true"></span>
+        <span>3+ Years of Experience</span>
+      </div>
+
+      <h2 class="about-title">Let’s make your content <em>stand out</em></h2>
+
+      <p class="about-copy">
+        I’m a motion designer &amp; video editor with <strong>3+ years of experience</strong> crafting
+        high-retention edits, fluid keyframes, and gaming visuals. Worked with
+        <strong>growing creators, streamers &amp; brands</strong> to turn raw footage into scroll-stopping videos.
+      </p>
+
+      <div class="about-stats" aria-label="Highlights">
+        <div class="stat-card">
+          <div class="stat-value">3+ Years</div>
+          <div class="stat-label">Editing Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Motion &amp; Gaming</div>
+          <div class="stat-label">What I Do</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Fast Delivery</div>
+          <div class="stat-label">Clean Revisions</div>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn-cta btn-cta-primary" type="button" onclick="openModal('workModal')">
+          <span>Work With Me</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+
+        <button class="btn-cta btn-cta-secondary" type="button" onclick="openModal('socialModal')">
+          <span>Socials</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="walkers-stage" aria-label="Animated mascots">
+      <div class="walkers-floor" aria-hidden="true"></div>
+
+      <div class="walker walker-box" title="Click me!" role="button" tabindex="0" aria-label="Box mascot jump">
+        <img class="walker-sprite" src="char-box.png" alt="Walking cardboard box mascot" loading="lazy" decoding="async" />
+        <div class="walker-shadow" aria-hidden="true"></div>
+      </div>
+
+      <div class="walker walker-noob" title="Click me!" role="button" tabindex="0" aria-label="Blue scarf mascot jump">
+        <img class="walker-sprite" src="char-noob.png" alt="Running blue scarf mascot" loading="lazy" decoding="async" />
+        <div class="walker-shadow" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work With Me Modal -->
+  <div class="modal-backdrop" id="workModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('workModal')" aria-label="Close">×</button>
+      <h3>Work With Me</h3>
+      <form id="contactForm">
+        <div class="form-group">
+          <input type="text" id="name" placeholder="Name" required />
+        </div>
+        <div class="form-group">
+          <input type="email" id="email" placeholder="Email" required />
+        </div>
+        <div class="form-group">
+          <textarea id="message" rows="3" placeholder="Message" required></textarea>
+        </div>
+        <button type="submit" class="btn-cta btn-cta-primary" style="width: 100%;">
+          <span>Send Message</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Socials Modal -->
+  <div class="modal-backdrop" id="socialModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('socialModal')" aria-label="Close">×</button>
+      <h3>Socials</h3>
+      <div class="social-list">
+        <a class="social-item" href="https://instagram.com" target="_blank" rel="noopener">
+          <span>Instagram</span><span class="handle">@yourhandle</span>
+        </a>
+        <a class="social-item" href="https://x.com" target="_blank" rel="noopener">
+          <span>X</span><span class="handle">@yourhandle</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       4 Unified Studio Slides (Clean Porcelain + Royal Blue + Slate)
+       ============================================================ */
+    const LOGO_HEAD_SRC = "logo-head.png";
+    const SLIDE_DURATION_MS = 3600;
+    const HERO_SLIDES = [
+      {
+        num: "01",
+        word: "CREATE",
+        role: "Motion Designer & Editor",
+        punch: "Raw clips turned into scroll-stopping frames.",
+        bg: "#f8faff",
+        wordColor: "#d6e5fc",
+        ink: "#0f172a",
+        inkMuted: "#4f6079",
+        accent: "#2563eb",
+        dot: "rgba(37, 99, 235, 0.11)",
+        glow: "rgba(191, 219, 254, 0.45)"
+      },
+      {
+        num: "02",
+        word: "MOTION",
+        role: "Fluent in Keyframes",
+        punch: "Fluid transitions. Every beat locked in.",
+        bg: "#2563eb",
+        wordColor: "#5388f8",
+        ink: "#ffffff",
+        inkMuted: "rgba(255, 255, 255, 0.88)",
+        accent: "#bfdbfe",
+        dot: "rgba(255, 255, 255, 0.12)",
+        glow: "rgba(147, 197, 253, 0.25)"
+      },
+      {
+        num: "03",
+        word: "GAMING",
+        role: "High-Energy Edits",
+        punch: "Sharp pacing built for replay value.",
+        bg: "#0f172a",
+        wordColor: "#1d2b49",
+        ink: "#f8fafc",
+        inkMuted: "#b6c5dc",
+        accent: "#60a5fa",
+        dot: "rgba(148, 163, 184, 0.12)",
+        glow: "rgba(37, 99, 235, 0.26)"
+      },
+      {
+        num: "04",
+        word: "SONDER",
+        role: "Crafted Frame by Frame",
+        punch: "Bold visuals. Zero wasted seconds.",
+        bg: "#eaf2ff",
+        wordColor: "#c7dcfb",
+        ink: "#0f172a",
+        inkMuted: "#475873",
+        accent: "#1d4ed8",
+        dot: "rgba(29, 78, 216, 0.11)",
+        glow: "rgba(255, 255, 255, 0.72)"
+      }
+    ];
+
+    /* Zero-lag 3D extrusion: pre-renders ONE dark silhouette PNG on canvas
+       so spinning the head NEVER triggers runtime CSS filter passes */
+    const singleHeadRig = document.getElementById("singleHeadRig");
+    const isSmallScreen = window.matchMedia("(max-width: 768px)").matches;
+
+    function buildHead3DLayers(bodySrc) {
+      const layerCount = isSmallScreen ? 5 : 8;
+      const depth = isSmallScreen ? 24 : 32;
+      const step = depth / (layerCount - 1);
+      const startZ = -depth / 2;
+      const bodyImage = bodySrc || LOGO_HEAD_SRC;
+      let html = "";
+
+      for (let i = 0; i < layerCount; i++) {
+        const z = (startZ + i * step).toFixed(2);
+        const isFront = i === layerCount - 1;
+        const src = isFront ? LOGO_HEAD_SRC : bodyImage;
+        const cls = isFront ? "head-slice head-slice-front" : "head-slice";
+        const altAttr = isFront ? ' alt="3D Logo Head"' : ' alt="" aria-hidden="true"';
+        html += `<img class="${cls}" src="${src}"${altAttr} decoding="async" style="transform: translateZ(${z}px);" />`;
+      }
+      singleHeadRig.innerHTML = html;
+    }
+
+    // Immediate crisp front render, then upgrade body slices to pre-tinted silhouette once decoded
+    buildHead3DLayers(null);
+    (function buildSilhouetteCache() {
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => {
+        try {
+          const cv = document.createElement("canvas");
+          cv.width = img.naturalWidth || 480;
+          cv.height = img.naturalHeight || 512;
+          const c = cv.getContext("2d");
+          c.drawImage(img, 0, 0, cv.width, cv.height);
+          c.globalCompositeOperation = "source-in";
+          c.fillStyle = "#181d2b";
+          c.fillRect(0, 0, cv.width, cv.height);
+          buildHead3DLayers(cv.toDataURL("image/png"));
+        } catch (_) {
+          // Canvas tainted under restrictive file:// policies: falls back cleanly without filters
+        }
+      };
+      img.src = LOGO_HEAD_SRC;
+    })();
+
+    const slidesMount = document.getElementById("slidesMount");
+    const slideDots = document.getElementById("slideDots");
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+    slidesMount.innerHTML = HERO_SLIDES.map((s, idx) => `
+      <div
+        class="slide-panel${idx === 0 ? " is-active" : ""}"
+        data-slide="${idx}"
+        style="--slide-bg:${s.bg}; --slide-word:${s.wordColor}; --slide-ink:${s.ink}; --slide-ink-muted:${s.inkMuted}; --slide-accent:${s.accent}; --slide-dot:${s.dot}; --slide-glow:${s.glow};"
+      >
+        <div class="slide-inner">
+          <div class="slide-composition">
+            <span class="slide-index">${s.num}</span>
+            <h1 class="slide-word">${s.word}</h1>
+            <div class="slide-details">
+              <div class="slide-dash"></div>
+              <div class="slide-role">${s.role}</div>
+              <p class="slide-punch">${s.punch}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    slideDots.innerHTML = HERO_SLIDES.map((_, idx) => `
+      <button class="slide-dot${idx === 0 ? " is-active" : ""}" type="button" aria-label="Show slide ${idx + 1}" data-dot="${idx}"></button>
+    `).join("");
+
+    const slideEls = Array.from(slidesMount.querySelectorAll(".slide-panel"));
+    const dotEls = Array.from(slideDots.querySelectorAll(".slide-dot"));
+    let activeSlide = 0;
+    let headRotationDeg = 0;
+    let slideTimer = null;
+    let isTransitioning = false;
+
+    function goToSlide(nextIndex) {
+      if (isTransitioning || nextIndex === activeSlide) return;
+      isTransitioning = true;
+
+      const currentEl = slideEls[activeSlide];
+      const nextEl = slideEls[nextIndex];
+
+      slideEls.forEach((el) => el.classList.remove("is-leaving", "is-entering"));
+      currentEl.classList.remove("is-active");
+      currentEl.classList.add("is-leaving");
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        headRotationDeg += 360;
+        singleHeadRig.style.transform = `rotateY(${headRotationDeg}deg) rotateX(2deg)`;
+      }
+
+      nextEl.classList.add("is-entering");
+
+      dotEls.forEach((dot, i) => {
+        dot.classList.remove("is-active");
+        if (i === nextIndex) {
+          void dot.offsetWidth;
+          dot.classList.add("is-active");
+        }
+      });
+
+      if (themeColorMeta) {
+        themeColorMeta.setAttribute("content", HERO_SLIDES[nextIndex].bg);
+      }
+
+      activeSlide = nextIndex;
+
+      setTimeout(() => {
+        nextEl.classList.add("is-active");
+        nextEl.classList.remove("is-entering");
+        currentEl.classList.remove("is-leaving");
+        isTransitioning = false;
+      }, 760);
+    }
+
+    const showcaseHero = document.getElementById("showcaseHero");
+    const buttonsPage = document.getElementById("connect");
+    let heroVisible = true;
+
+    function startSlideLoop() {
+      clearInterval(slideTimer);
+      if (!heroVisible || document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      slideTimer = setInterval(() => {
+        goToSlide((activeSlide + 1) % HERO_SLIDES.length);
+      }, SLIDE_DURATION_MS);
+    }
+
+    dotEls.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        goToSlide(Number(dot.dataset.dot));
+        startSlideLoop();
+      });
+    });
+
+    // Mobile & tablet touch swipe left/right on Page 1
+    let touchStartX = 0;
+    let touchStartY = 0;
+    showcaseHero.addEventListener("touchstart", (e) => {
+      if (!e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    showcaseHero.addEventListener("touchend", (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        const next = dx < 0
+          ? (activeSlide + 1) % HERO_SLIDES.length
+          : (activeSlide - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
+        goToSlide(next);
+        startSlideLoop();
+      }
+    }, { passive: true });
+
+    // Automatically pause off-screen animations so videos & scrolling stay at 60fps
+    const sectionPauseObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("is-offscreen", !entry.isIntersecting);
+        if (entry.target === showcaseHero) {
+          heroVisible = entry.isIntersecting;
+          if (heroVisible) startSlideLoop();
+          else clearInterval(slideTimer);
+        }
+      });
+    }, { threshold: 0.02 });
+
+    sectionPauseObserver.observe(showcaseHero);
+    sectionPauseObserver.observe(buttonsPage);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) clearInterval(slideTimer);
+      else startSlideLoop();
+    });
+
+    startSlideLoop();
+
+    /* Cached, rAF-throttled Scroll Progress Bar (zero scroll reflow thrashing) */
+    const progressBar = document.getElementById("scrollProgress");
+    let maxScroll = 1;
+    let scrollTicking = false;
+
+    function recalcScrollBounds() {
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    }
+
+    function paintScrollProgress() {
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      progressBar.style.transform = `scaleX(${ratio})`;
+      scrollTicking = false;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(paintScrollProgress);
+      }
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+      recalcScrollBounds();
+      paintScrollProgress();
+    }, { passive: true });
+
+    window.addEventListener("load", () => {
+      recalcScrollBounds();
+      paintScrollProgress();
+    });
+
+    recalcScrollBounds();
+    paintScrollProgress();
+
+    /* ============================================================
+       6 Big Videos Only (2 Rows of 3)
+       ============================================================ */
+    const LOCAL_VIDEOS = {
+      motion: [
+        "motion1.mp4",
+        "motion2.mp4",
+        "motion3.mp4"
+      ],
+      gaming: [
+        "gaming1.mp4",
+        "gaming2.mp4",
+        "gaming3.mp4"
+      ]
+    };
+
+    function renderGrid(gridId, paths) {
+      const container = document.getElementById(gridId);
+      container.innerHTML = paths.map((src) => {
+        if (src) {
+          return `
+            <div class="video-card reveal">
+              <video
+                data-src="${src}"
+                muted
+                loop
+                controls
+                playsinline
+                preload="none">
+              </video>
+            </div>`;
+        }
+        return `
+          <div class="video-card reveal">
+            <div class="video-placeholder">
+              <div class="play-badge">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    renderGrid('motion-grid', LOCAL_VIDEOS.motion);
+    renderGrid('gaming-grid', LOCAL_VIDEOS.gaming);
+
+    // Smooth Scroll Reveal
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // Smart Video Playback
+    const videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target;
+        if (entry.isIntersecting) {
+          if (!video.src && video.dataset.src) {
+            video.src = video.dataset.src;
+            video.load();
+          }
+          const playPromise = video.play();
+          if (playPromise !== undefined) playPromise.catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+    }, { rootMargin: '120px 0px', threshold: 0.15 });
+
+    document.querySelectorAll('.video-card video').forEach((v) => videoObserver.observe(v));
+
+    // Modals
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      document.body.style.overflow = 'hidden';
+      document.querySelectorAll('.video-card video').forEach((v) => v.pause());
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      document.body.style.overflow = '';
+      document.querySelectorAll('.video-card video').forEach((v) => {
+        const rect = v.getBoundingClientRect();
+        if (v.src && rect.bottom > 0 && rect.top < window.innerHeight) {
+          v.play().catch(() => {});
+        }
+      });
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeModal(backdrop.id);
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach((backdrop) => {
+          closeModal(backdrop.id);
+        });
+      }
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Message sent!');
+      e.target.reset();
+      closeModal('workModal');
+    });
+
+    // Click/tap fun jump reaction for the walking mascots
+    document.querySelectorAll('.walker').forEach((walker) => {
+      const triggerBoing = () => {
+        if (walker.classList.contains('is-boing')) return;
+        walker.classList.add('is-boing');
+        setTimeout(() => walker.classList.remove('is-boing'), 600);
+      };
+      walker.addEventListener('click', triggerBoing);
+      walker.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerBoing();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
